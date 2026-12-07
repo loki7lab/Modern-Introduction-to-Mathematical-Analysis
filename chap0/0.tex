@@ -1,0 +1,1002 @@
+\ifx\allfiles\undefined% 如果这个没定义主文件
+    \documentclass[12pt,a4paper,oneside,utf8]{ctexbook}
+    \def\basepath{../}% basepath = '../config'
+    \input{../config/config}% 传进去后有 ../config/package.tex
+    \begin{document}
+\else% 如果定义了
+\fi
+
+本篇为课程的学习做准备，
+先介绍一些在数学中广泛采用的术语和记号，
+然后介绍几个启发微积分基本概念的典型问题。
+
+\section{集合与逻辑记号}
+
+集合这一概念描述如下：
+
+\hlpink{\textbf{一个集合是由确定的一些对象汇集的总体}。}
+组成集合的这些对象被称为集合的\textbf{元素}。
+
+\(x\) 是集合 \(E\) 的元素这件事用记号表示为：
+\begin{center}
+    \(x \in E\) \quad（读作：\(x\) 属于 \(E\)）。
+\end{center}
+
+\(y\) 不是集合 \(E\) 的元素这件事记为：
+\begin{center}
+    \(y \notin E\) \quad（读作：\(y\) 不属于 \(E\)）。
+\end{center}
+
+如果集合 \(E\) 的任何元素都是集合 \(F\) 的元素，
+那么我们就说 \(E\) 是 \(F\) 的\textbf{子集合}，记为：
+\begin{center}
+    \(E \subset F\) \quad（读作：\(E\) 包含于 \(F\)）。
+\end{center}
+
+或
+
+\begin{center}
+    \(F \supset E\) \quad（读作：\(F\) 包含 \(E\)）。
+\end{center}
+
+有些作者用符号“\(\subset\)”表示“真包含”关系，
+但在现代数学文献中广泛采用的是另一种约定：
+“\(\subset\)”表示一般的包含关系（不限于真包含）。
+本书采用后一种约定。
+这样约定之后，当需要表示“真包含”关系时，
+反而要用稍显累赘的记号“\(\subsetneq\)”；
+但毕竟需要这样做的情形很少，并没有带来多少不便。
+
+如果集合 \(E\) 的任何元素都是集合 \(F\) 的元素，
+并且集合 \(F\) 的任何元素也都是集合 \(E\) 的元素
+（即 \(E \subset F\) 并且 \(F \subset E\)），
+那么我们就说集合 \(E\) 与集合 \(F\) \textbf{相等}，记为：
+\begin{center}
+    \(E = F\)。
+\end{center}
+
+为了方便起见，我们引入一个不含任何元素的集合——
+\textbf{空集合} \(\varnothing\)。
+我们还约定：空集合是任何集合 \(E\) 的子集合，即：
+\begin{center}
+    \(\varnothing \subset E\)。
+\end{center}
+
+全体自然数的集合、
+全体整数的集合、
+全体有理数的集合、
+全体实数的集合和
+全体复数的集合都是最常遇到的集合。
+我们约定分别用以下记号表示：
+\begin{itemize}
+    \item \(\mathbb{N}\) 表示全体自然数的集合；
+    \item \(\mathbb{Z}\) 表示全体整数的集合；
+    \item \(\mathbb{Q}\) 表示全体有理数的集合；
+    \item \(\mathbb{R}\) 表示全体实数的集合；
+    \item \(\mathbb{C}\) 表示全体复数的集合。
+\end{itemize}
+
+本书中，全体自然数的集合 \(\mathbb{N}\) 不包含 \(0\)
+（当然更不包括负数）。
+我们还把非负整数、非负有理数和非负实数的集合
+分别记为 \(\mathbb{Z}^+\)、\(\mathbb{Q}^+\) 和 \(\mathbb{R}^+\)。
+显然有
+\[
+    \mathbb{N}
+    \subset
+    \mathbb{Z}
+    \subset
+    \mathbb{Q}
+    \subset
+    \mathbb{R}
+    \subset
+    \mathbb{C},
+\]
+以及
+\[
+    \mathbb{N}
+    \subset
+    \mathbb{Z}^+
+    \subset
+    \mathbb{Q}^+
+    \subset
+    \mathbb{R}^+
+    \subset
+    \mathbb{C}.
+\]
+
+集合可以通过罗列其元素，
+或者指出其元素应满足的条件等办法来给出。
+例如，
+\[
+    \{1,2,3,4,5\}
+\]
+表示由 \(1,2,3,4,5\) 这五个数字组成的集合，而
+\[
+    \{x \in \mathbb{R} \mid x>3\}
+\]
+表示由大于 \(3\) 的实数组成的集合。
+又如，\(2\) 的平方根的集合可以记为
+\[
+    \{x \in \mathbb{R} \mid x^2=2\}
+    \quad \text{或} \quad
+    \{-\sqrt{2},\sqrt{2}\}.
+\]
+
+在本课程中，经常要遇到以下形式的实数集的子集：
+\begin{itemize}
+    \item 闭区间
+    \([a,b]=\{x \in \mathbb{R} \mid a \leq x \leq b\}\)；
+    
+    \item 开区间
+    \((a,b)=\{x \in \mathbb{R} \mid a < x < b\}\)；
+    
+    \item 左闭右开区间
+    \([a,b)=\{x \in \mathbb{R} \mid a \leq x < b\}\)；
+    
+    \item 左开右闭区间
+    \((a,b]=\{x \in \mathbb{R} \mid a < x \leq b\}\)。
+\end{itemize}
+
+这里 \(a,b \in \mathbb{R}\)，且 \(a<b\)。
+
+设 \(E\) 和 \(F\) 是任意两个集合。
+由 \(E\) 的所有元素与 \(F\) 的所有元素合在一起组成的集合，
+称为这两个集合的\textbf{并集}，记为 \(E \cup F\)。
+由 \(E\) 和 \(F\) 共同的元素组成的集合，
+称为这两个集合的\textbf{交集}，记为 \(E \cap F\)。
+由属于 \(E\) 但不属于 \(F\) 的元素组成的集合，
+称为这两个集合的\textbf{差集}，记为 \(E \setminus F\)。
+
+\hlpink{以下介绍几个逻辑符号}。
+设 \(\alpha\) 和 \(\beta\) 是两个判断。
+如果当 \(\alpha\) 成立时，\(\beta\) 也一定成立，
+我们就说 \(\alpha\) 能够推出 \(\beta\)，
+或者说 \(\alpha\) 蕴涵 \(\beta\)，记为
+\[
+    \alpha \implies \beta.
+\]
+
+例如，
+\[
+    x \in \mathbb{R}
+    \implies
+    x^2 \geq 0.
+\]
+
+如果 \(\alpha \implies \beta\)，
+并且 \(\beta \implies \alpha\)，
+我们就说 \(\alpha\) 与 \(\beta\) 等价，
+或者说 \(\alpha\) 与 \(\beta\) 互为充要条件，
+记为
+\[
+    \alpha \iff \beta.
+\]
+
+例如，对于 \(x \in \mathbb{R}\)，有
+\[
+    x>0
+    \iff
+    \frac{1}{x}>0.
+\]
+
+设 \(\alpha(x)\) 是涉及 \(x \in E\) 的一个判断。
+我们用记号
+\[
+    (\exists x \in E)(\alpha(x))
+\]
+或者
+\[
+    \exists x \in E \; \vdots \; \alpha(x)
+\]
+表示“存在 \(x \in E\)，使得 \(\alpha(x)\) 成立”。
+
+例如，
+\[
+    \exists n \in \mathbb{N}
+    \; \vdots \;
+    n^2-4n+4>0.
+\]
+
+设 \(\beta(x)\) 是涉及 \(x \in E\) 的一个判断。
+我们用记号
+\[
+    (\forall x \in E)(\beta(x))
+\]
+或者
+\[
+    \beta(x), \forall x \in E
+\]
+表示“对一切 \(x \in E\)，都有 \(\beta(x)\) 成立”。
+
+例如，
+\[
+    (\forall x \in \mathbb{R})(x^2 \geq 0)
+\]
+或者
+\[
+    x^2 \geq 0,\forall x \in \mathbb{R}.
+\]
+
+
+\section{函数与映射}
+
+人们常说：“变量 \(y\) 随着变量 \(x\) 的变化而变化”，
+或者“变量 \(y\) 是变量 \(x\) 的函数”。
+这些说法的确切含义是什么呢？
+这就是说：变量 \(x\) 所取的任何一个确定的值，
+决定了变量 \(y\) 的唯一确定的值。
+或者说：对变量 \(x\) 的任何一个值，
+都有变量 \(y\) 的唯一确定的值与之对应。
+采用集合论的术语对这些说法作进一步的概括，
+就得到映射的概念。
+
+\(D\) 和 \(E\) 都是集合。
+我们把 \(D\) 的元素与 \(E\) 的元素之间的对应关系 \(f\)
+叫作一个映射，\hlgreen{如果按照这种对应关系}，
+对于集合 \(D\) 中的任何一个元素 \(\xi\)，
+都有集合 \(E\) 中\textbf{唯一}的一个元素 \(\eta\) 与之对应。
+\(f\) 是从 \(D\) 到 \(E\) 的一个映射这件事，通常记为
+\[
+    f\colon D \to E.
+\]
+
+按照对应关系 \(f\)，由 \(D\) 中的元素 \(\xi\)
+所决定的 \(E\) 中的唯一元素\(\eta\) 记为 \(f(\xi)\)。
+有时候，\hlgreen{我们用记号 \(\xi \mapsto \eta\)
+表示元素之间的对应关系}。
+例如，设 \(D=\mathbb{R}\)，\(E=\mathbb{R}\)，
+而映射 \(f\colon D\to E\) 定义为 \(f(x)=x^2\)，
+则这个映射规定了\hlgreen{元素之间}如下的对应关系：
+\[
+    f\colon x \mapsto x^2.
+\]
+
+设 \(f\colon D\to E\) 是一个映射，
+\(A\subset D\)，\(B\subset E\)。
+我们把集合
+\[
+    f(A)=\{f(x)\mid x\in A\}\subset E
+\]
+叫作\hlgreen{集合 \(A\) 经过映射 \(f\) 的像集}，并把集合
+\[
+    f^{-1}(B)
+    =
+    \{x\in D\mid f(x)\in B\}
+    \subset D
+\]
+叫作集合 \(B\) 关于映射 \(f\) 的原像集。原像集并不一定和集合 \(A\)一致。
+
+如果 \(D\subset\mathbb{R}\)，\(E=\mathbb{R}\)，
+那么从 \(D\) 到 \(E\) 的映射就是通常的一元函数。
+但映射的概念远比这广泛。
+在以后的学习中，我们将会遇到更广泛的映射的例子。
+但在开始的时候，我们主要关心的是函数。
+
+\textbf{例 1\quad 圆的面积函数}
+
+圆的面积 \(S\) 是半径 \(r\) 的函数：
+\[
+    S=\pi r^2.
+\]
+
+在这里，\(D=\mathbb{R}^+\)（正实数集），
+\(E=\mathbb{R}\)（实数集），
+对应关系由一个代数运算式来表示。
+
+\textbf{例 2\quad 自由落体路程函数}
+
+自由落体经过的路程 \(s\) 是时间 \(t\) 的函数：
+\[
+    s=\frac{1}{2}gt^2.
+\]
+
+这里的函数关系也能用一个代数式来表示。
+
+\textbf{例 3\quad 赫维赛德（Heaviside）函数}
+
+有一些函数关系具有“分段”的表达形式。
+例如，在技术科学中有重要应用的赫维赛德
+（Heaviside）函数，又称单位阶跃函数，可以表示为
+\[
+    H(t)=
+    \begin{cases}
+        -1, & t<0, \\
+         0, & t=0, \\
+         1, & t>0.
+    \end{cases}
+\]
+
+
+\textbf{例 4\quad 狄利克雷（Dirichlet）函数}
+
+狄利克雷（Dirichlet）函数定义如下：
+\[
+    D(t)=
+    \begin{cases}
+        1, & t\text{ 是有理数}, \\
+        0, & t\text{ 是无理数}.
+    \end{cases}
+\]
+
+也可以用集合符号简化表示为
+\[
+    D(t)=
+    \begin{cases}
+        1, & t\in\mathbb{Q}, \\
+        0, & t\notin\mathbb{Q}.
+    \end{cases}
+\]
+
+\textbf{例 5\quad 气压随时间变化的函数}
+
+在自动记录气压计中，有一个匀速转动的圆柱形记录鼓。
+印有坐标方格的记录纸就裹在这个鼓上。
+记录鼓每 \(24\) 小时转动一周。
+气压计指针的端点装有一支墨水笔，
+笔尖接触着记录纸。
+这样，经过 \(24\) 小时之后，
+取下的记录纸上就描画出一条曲线。
+这条曲线表示气压 \(p\) 随时间 \(t\) 变化的函数关系。
+
+\textbf{例 6\quad 自然数编号的实数序列}
+
+设 \(D=\mathbb{N}\)（自然数集），
+\(E=\mathbb{R}\)（实数集）。
+一个映射
+\[
+    f\colon \mathbb{N}\to\mathbb{R}
+\]
+意味着用自然数编号的一串实数：
+\[
+    x_1=f(1),\quad
+    x_2=f(2),\quad
+    \cdots,\quad
+    x_n=f(n),\quad
+    \cdots.
+\]
+
+这样的一个映射，
+或者说这样一串以自然数编号的实数 \(\{x_n\}\)，
+称为实数序列。
+
+\hlgreen{现在介绍复合函数的定义}。
+设 \(f\colon D\to E\) 是一个映射，
+\(g\colon G\to H\) 也是一个映射。
+如果 \(f(D)\subset G\)，那么从 \(\xi\in D\) 开始，
+相继经过 \(f\) 和 \(g\) 的作用，
+就得到 \(g(f(\xi))\)。
+这样的对应关系
+\[
+    \xi\mapsto g(f(\xi))
+\]
+也是一个映射。
+我们把这个映射称为 \(g\) 与 \(f\) 的复合，
+记为 \(g\circ f\)。
+简言之，映射 \(g\) 与映射 \(f\) 的复合定义为
+\[
+    g\circ f\colon D\to H,
+    \qquad
+    \xi\mapsto g(f(\xi)).
+\]
+
+\textbf{例 7\quad 幂函数的复合}
+
+设 \(f\colon\mathbb{R}\to\mathbb{R}\) 定义为
+\(f(x)=x^n\)，则有
+\[
+    (f\circ f)(x)
+    =
+    f(f(x))
+    =
+    (x^n)^n
+    =
+    x^{n^2}.
+\]
+
+\textbf{例 8\quad 函数复合的顺序差异}
+
+考察函数 \(f(x)=x^2\) 和 \(g(x)=\sin x\)，有
+\[
+    (g\circ f)(x)=\sin(x^2),
+    \qquad
+    (f\circ g)(x)=(\sin x)^2=\sin^2x.
+\]
+
+一般说来，对于映射 \(f\) 和 \(g\)，
+两种顺序的复合映射 \(g\circ f\) 和 \(f\circ g\)
+不一定都有定义；
+即使都有定义，也不一定相同。
+让我们再看两个例子。
+
+\textbf{例 9\quad 复合映射的定义域限制}
+
+考察函数
+\[
+    f(x)=\sqrt{1-x},
+    \qquad
+    g(x)=x^2+10.
+\]
+我们看到，\(g\circ f\) 对 \(x\leq 1\) 有定义，
+而 \(f\circ g\) 在实数范围内无定义。
+
+\textbf{例 10\quad 复合映射的结果差异}
+
+考察函数 \(f(x)=x^2\) 和 \(g(x)=x+2\)。
+这两个函数均在 \(\mathbb{R}\) 上有定义，因而
+\[
+    (g\circ f)(x)
+    =
+    g(f(x))
+    =
+    x^2+2,
+\]
+而
+\[
+    (f\circ g)(x)
+    =
+    f(g(x))
+    =
+    (x+2)^2
+    =
+    x^2+4x+4.
+\]
+
+\section{连加符号与连乘符号}
+
+在数学中，常遇到一连串的数相加或者一连串的数相乘，
+例如 $1+2+\cdots+n$ 或者
+$m(m-1)\cdots(m-k+1)$ 等。
+为简便起见，人们引入连加符号 $\sum$ 与连乘符号 $\prod$，
+其含义分别为
+\begin{equation*}
+    \sum_{i=1}^{n}x_i
+    =
+    x_1+x_2+\cdots+x_n,
+\end{equation*}
+以及
+\begin{equation*}
+    \prod_{i=1}^{n}x_i
+    =
+    x_1x_2\cdots x_n.
+\end{equation*}
+
+这里的指标 $i$ 仅仅用来表示求和或求积的范围。
+把 $i$ 换成 $j$、$k$ 等其他符号，
+仍然表示同一个和或同一个乘积。
+例如，
+\begin{equation*}
+    \sum_{i=1}^{n}x_i
+    =
+    x_1+x_2+\cdots+x_n
+    =
+    \sum_{j=1}^{n}x_j,
+\end{equation*}
+以及
+\begin{equation*}
+    \prod_{i=1}^{n}x_i
+    =
+    x_1x_2\cdots x_n
+    =
+    \prod_{k=1}^{n}x_k.
+\end{equation*}
+
+人们通常把这样的指标称为“哑指标”，
+意即将其换成其他字母也不会改变表达式的含义。
+
+我们举几个例子说明连加符号与连乘符号的应用。
+
+\textbf{例 1\quad 阶乘的表示}
+
+阶乘 $n!$ 的定义可以写成
+\begin{equation*}
+    n!
+    =
+    \prod_{j=1}^{n}j.
+\end{equation*}
+
+\textbf{例 2\quad 二项式定理}
+
+二项式定理可以表示为
+\begin{equation*}
+    (a+b)^n
+    =
+    \sum_{j=0}^{n}\binom{n}{j}a^jb^{n-j}
+    =
+    \sum_{k=0}^{n}\binom{n}{k}a^{n-k}b^k.
+\end{equation*}
+
+其中，组合数定义为
+\begin{equation*}
+    \binom{n}{k}
+    =
+    \frac{n(n-1)\cdots(n-k+1)}{k!}.
+\end{equation*}
+
+\textbf{例 3\quad 常数项连加}
+
+有
+\begin{equation*}
+    \sum_{k=1}^{n}1
+    =
+    \underbrace{1+1+\cdots+1}_{n\text{ 项}}
+    =
+    n.
+\end{equation*}
+
+\textbf{例 4\quad 裂项相消}
+
+我们来计算
+\begin{equation*}
+    \sum_{k=1}^{n}\left[k^p-(k-1)^p\right],
+\end{equation*}
+其中 $p\in\mathbb{N}$。
+
+这个和式表示
+\begin{equation*}
+    (1^p-0^p)
+    +(2^p-1^p)
+    +\cdots
+    +\left[n^p-(n-1)^p\right].
+\end{equation*}
+
+相邻两项中的大部分项相互抵消，因而
+\begin{equation*}
+    \sum_{k=1}^{n}\left[k^p-(k-1)^p\right]
+    =
+    n^p.
+\end{equation*}
+
+不妨将这个式子的描述理解为：自然数$n$的自然数$p$次方，可以使用多次互相抵消的办法，构造出这个复杂的和式。
+
+\hlgreen{现在对连加或连乘符号推导运算法则}。因为数的运算满足交换律、结合律以及乘法对加法的分配律。
+据此可以得：
+\begin{equation*}
+    \sum_{i=1}^{n}(a_i+b_i)
+    =
+    (a_1+b_1)+\cdots+(a_n+b_n)
+    =
+    \sum_{i=1}^{n}a_i+\sum_{i=1}^{n}b_i,
+\end{equation*}
+以及
+\begin{equation*}
+    \sum_{i=1}^{n}(\lambda c_i)
+    =
+    \lambda(c_1+\cdots+c_n)
+    =
+    \lambda\sum_{i=1}^{n}c_i.
+\end{equation*}
+
+\textbf{例 5\quad 基于例4和两个运算法则推导n个自然数相加的求和公式}
+
+将例4里括号里的项拆拆出来计算，有
+\begin{equation*}
+    k^2-(k-1)^2
+    =
+    2k-1.
+\end{equation*}
+
+也就是例4采取另一种计算办法，有
+\begin{equation*}
+    \sum_{k=1}^{n}\left[k^2-(k-1)^2\right]
+    =
+    2\sum_{k=1}^{n}k-\sum_{k=1}^{n}1.
+\end{equation*}
+
+将例 4 的结论代入左边，得到
+\begin{equation*}
+    n^2
+    =
+    2\sum_{k=1}^{n}k-n.
+\end{equation*}
+
+因此，
+\begin{equation*}
+    \sum_{k=1}^{n}k
+    =
+    \frac{1}{2}n^2+\frac{1}{2}n
+    =
+    \frac{n(n+1)}{2}.
+\end{equation*}
+
+于是，我们得到了熟悉的公式
+\begin{equation*}
+    1+2+\cdots+n
+    =
+    \frac{n(n+1)}{2}.
+\end{equation*}
+
+\textbf{例 6\quad 求$\sum_{k=1}^{n}k^2$}
+
+由恒等式
+\begin{equation*}
+    k^3-(k-1)^3
+    =
+    3k^2-3k+1
+\end{equation*}
+可得
+\begin{equation*}
+    \sum_{k=1}^{n}\left[k^3-(k-1)^3\right]
+    =
+    3\sum_{k=1}^{n}k^2
+    -3\sum_{k=1}^{n}k
+    +\sum_{k=1}^{n}1.
+\end{equation*}
+
+根据例 4 整理左边，求和公式整理右边，得到
+\begin{equation*}
+    n^3
+    =
+    3\sum_{k=1}^{n}k^2
+    -3\left(
+        \frac{1}{2}n^2+\frac{1}{2}n
+    \right)
+    +n.
+\end{equation*}
+
+进一步整理，得到
+\begin{equation*}
+    \sum_{k=1}^{n}k^2
+    =
+    \frac{1}{3}n^3
+    +\frac{1}{2}n^2
+    +\frac{1}{6}n
+    =
+    \frac{n(n+1)(2n+1)}{6}.
+\end{equation*}
+
+由此不妨假设，如果要推出$p$次方的求和公式，则推导所需构造的和式应该为$p+1$次。例如，由恒等式
+\begin{equation*}
+    k^4-(k-1)^4
+    =
+    4k^3-6k^2+4k-1
+\end{equation*}
+可得
+\begin{equation*}
+    \sum_{k=1}^{n}\left[k^4-(k-1)^4\right]
+    =
+    4\sum_{k=1}^{n}k^3
+    -6\sum_{k=1}^{n}k^2
+    +4\sum_{k=1}^{n}k
+    -\sum_{k=1}^{n}1.
+\end{equation*}
+
+整理左边，得到
+\begin{equation*}
+    n^4
+    =
+    4\sum_{k=1}^{n}k^3
+    -6\sum_{k=1}^{n}k^2
+    +4\sum_{k=1}^{n}k
+    -\sum_{k=1}^{n}1.
+\end{equation*}
+
+将前面得到的求和公式代入并整理，得到
+\begin{equation*}
+    \sum_{k=1}^{n}k^3
+    =
+    \frac{1}{4}n^4
+    +\frac{1}{2}n^3
+    +\frac{1}{4}n^2
+    =
+    \left(\frac{n(n+1)}{2}\right)^2.
+\end{equation*}
+
+采用类似的推理方式，并利用数学归纳法，
+可以证明以下结论：
+
+$\sum_{k=1}^{n}k^p$ 可以表示为关于 $n$ 的
+$p+1$ 次多项式，其最高次项的系数为
+$\frac{1}{p+1}$，常数项为 $0$，即
+\begin{equation*}
+    \sum_{k=1}^{n}k^p
+    =
+    \frac{1}{p+1}n^{p+1}
+    +c_1n^p
+    +c_2n^{p-1}
+    +\cdots
+    +c_pn.
+\end{equation*}
+
+对于给定的 $p$，
+上式中的系数 $c_1,\ldots,c_p$ 都可以具体算出。
+这里不再作深入讨论。
+
+\section{面积、路程与功的计算}
+
+
+我们已经会求直线图形和圆的面积。为了计算更一般的曲线图形的面积，需要寻求更有效的方法。
+
+先来看一个具体的例子。设有这样一个曲线图形，它由曲线 $y=x^p$，
+$OX$ 轴和直线 $x=b$ 围成，我们来求它的面积（如图~\ref{fig:0_1} 所示）。
+
+\begin{figure}[h]
+    \centering
+    % The \graphicspath in config.tex handles the folder location
+    \includegraphics[width=0.6\textwidth]{0_1.jpg}
+    \caption{非负的曲面面积计算}
+    \label{fig:0_1}
+\end{figure}
+
+
+我们把 $OX$ 轴上的闭区间 $[0, b]$ 分成 $n$ 等分，
+其中第 $k$ 个等分是 
+\[\left[ \dfrac{(b-0)}{n}(k-1), \dfrac{(b-0)}{n}k \right].\]
+
+相应地把上述曲线图形分成 $n$ 个等宽的条形，那么横纵坐标对应的描述分别为：
+\[
+\frac{k-1}{n}b \leq x \leq \frac{k}{n}b, \quad 0 \leq y \leq x^p, \quad k=1,2,\cdots,n.
+\]
+
+
+每一条形的面积 $S_k$ 介于二矩形条的面积之间：
+\[
+\left( \frac{(k-1)b}{n} \right)^p \cdot \frac{b}{n}
+ \leq S_k 
+ \leq \left( \frac{kb}{n} \right)^p  \cdot \frac{b}{n}.
+\]
+
+因而所求的曲线图形的面积 $S$ 应该介于以下两个和数之间。换言之，是变动的高乘上不变的宽$\frac{b}{n}$：
+\[
+\sum_{k=1}^n \left( \dfrac{(k-1)}{n}b \right)^p \cdot
+ \dfrac{b}{n} \leq S \leq 
+ \sum_{k=1}^n \left( \dfrac{k}{n}b \right)^p \cdot \dfrac{b}{n}.
+\]
+
+我们可以把矩形条面积之和当作曲线图形面积 $S$ 的近似值。所分成的矩形条越细，
+这样的近似值的精确度就越高。事实上，分别处理两个和数，我们有
+\begin{align*}
+\sum_{k=1}^{n} \left( \dfrac{k}{n}b \right)^p \cdot \dfrac{b}{n} 
+&= \dfrac{b^{p+1}}{n^{p+1}} \sum_{k=1}^n k^p \\
+&= \dfrac{b^{p+1}}{n^{p+1}} \left( \dfrac{1}{p+1}n^{p+1} + c_1 n^p + \cdots + c_p n \right)\\
+&= b^{p+1} \left( \dfrac{1}{p+1} + \dfrac{c_1}{n} + \cdots + \dfrac{c_p}{n^p}
+\right).
+\end{align*}
+
+
+\begin{align*}
+\sum_{k=1}^{n} \left( \dfrac{k-1}{n}b \right)^p \cdot \dfrac{b}{n}
+&= (\frac{b}{n})^{p+1} \sum_{k=1}^{n}(k-1)^p \\
+&= (\frac{b}{n})^{p+1} \sum_{k=1-1}^{n-1}(k)^p \\
+&= (\frac{b}{n})^{p+1} (\sum_{k=1}^{n}(k)^p - n^p + 0^p)\\
+&= (\frac{b}{n})^{p+1}\sum_{k=1}^{n}(k)^p - (\frac{b}{n})^{p+1}(n^p) \\
+&= \sum_{k=1}^{n}\left(\dfrac{k}{n}b \right)^p \cdot \dfrac{b}{n}-\dfrac{b^{p+1}}{n}\\
+&= b^{p+1}\left(\dfrac{1}{p+1}+\dfrac{c_1 - 1}{n}+\cdots +\dfrac{c_p}{n^p}\right).
+\end{align*}
+
+当 $n$ 无限增大时，上面两个和数趋于共同的极限值 $\dfrac{b^{p+1}}{p+1}$，
+这共同的极限值应该看作所求的面积 $S$。这样，我们求得
+\[
+S = \dfrac{b^{p+1}}{p+1}.
+\]
+
+再来看一般的情形。设函数 $y=f(x)$ 在闭区间 $[a,b]$ 上有定义并且非负
+（即只取大于或等于 $0$ 的值）。
+曲线 $y=f(x)$ 与直线 $x=a,\ x=b,\ y=0$ 围成一个图形，我们来求这个曲线图形的面积 $S$。
+为此，用一串分点
+\[
+a = x_0 < x_1 < \cdots < x_n = b
+\]
+把闭区间 $[a,b]$ 分成 $n$ 段，相应地把上述曲线图形分成 $n$ 个条形，
+其中第 $j$ 个条形为 $x_{j-1} \leq x \leq x_j,\ 0 \leq y \leq f(x)$。
+
+在闭区间 $[x_{j-1}, x_j]$ 上任取一点$\xi_j$，我们把高为 $f(\xi_j)$，
+底长为 $\Delta x_j = x_j - x_{j-1}$ 的矩形条的面积，
+当作曲线图形的第 $j$ 个条形的面积的近似值。这样得到曲线图形面积的近似值
+\[
+\sum_{j=1}^n f(\xi_j) \Delta x_j.
+\]
+
+以后将证明，对于相当普遍的函数 $f$，当分割的条形越来越窄时，上述和式有确定的极限。
+这极限应当视为所求曲线图形的面积。
+
+我们还可以讨论更一般的情形。设 $y=f(x)$ 是在闭区间 $[a,b]$ 上有定义的函数（不一定非负），
+考察由直线 $x=a,\ x=b,\ y=0$ 与曲线 $y=f(x)$ 所围图形的面积。
+
+\begin{figure}[h]
+    \centering
+    % The \graphicspath in config.tex handles the folder location
+    \includegraphics[width=0.6\textwidth]{0_2.jpg}
+    \caption{一般性的曲面面积计算}
+    \label{fig:0_2}
+\end{figure}
+
+我们约定，对于函数 $f$ 取负值的部分，曲线 $y=f(x)$ 与 $OX$ 轴所夹的面积为负值（见图~\ref{fig:0_2}）。
+这样，我们仍能把所述图形的面积的近似值表示为
+
+
+
+\[
+\sum_{j=1}^n f(\xi_j) \Delta x_j.
+\]
+
+
+对于相当普遍的函数 $f$，当分割的条形越来越窄时，上述和式有确定的极限。这极限应当视为所述曲线图形的面积的代数值。
+
+再来看一些取自物理学的例子。
+
+设物体做变速直线运动，其速度 $v$ 是时间 $t$ 的函数 $v=f(t)$。
+我们来计算这个物体从时刻 $a$ 到时刻 $b$ 经过的路程。为此，用一串分点
+\[
+a = t_0 < t_1 < \cdots < t_n = b
+\]
+把这段时间分成 $n$ 小段。在第 $j$ 段时间中物体通过的路程可以认为近似等于
+\[
+f(\tau_j) \Delta t_j,
+\]
+这里 $\tau_j$ 是 $[t_{j-1}, t_j]$ 中的一个时刻（作为这个小段的代表速度），
+$\Delta t_j = t_j - t_{j-1}$。于是，从时刻 $a$ 到时刻 $b$ 物体通过的路程近似等于
+\[
+\sum_{j=1}^n f(\tau_j) \Delta t_j.
+\]
+当所分割的时间间隔越来越短时，上述和式的极限值即为物体从时刻 $a$ 到时刻 $b$ 通过的路程。
+
+另一取自物理学的问题是求变力所做的功。设物体 $m$ 受到一个沿 $OX$ 轴方向的力 $F$ 的作用，
+它沿这个轴从 $a$ 点运动到 $b$ 点。如果力 $F$ 随着 $x$ 而改变，即 $$F = f(x)$$，
+我们来求 $F$ 对这物体 $m$ 所做的功。为此，在 $a$ 和 $b$ 之间插入一串分点
+\[
+a = x_0 < x_1 < \cdots < x_n = b.
+\]
+设 $\xi_j$ 是 $[x_{j-1}, x_j]$ 上任意一点，而 $\Delta x_j = x_j - x_{j-1}$。
+在路程 $[x_{j-1}, x_j]$ 上把力 $F=f(x)$ 近似地看成常力 $f(\xi_j)$，
+则在这段上力 $F$ 所做的功近似地等于
+\[
+f(\xi_j) \Delta x_j.
+\]
+变力 $F=f(x)$ 在整段路程 $[a,b]$ 上所做的功近似地等于
+\[
+\sum_{j=1}^n f(\xi_j) \Delta x_j.
+\]
+当所分割的路程间隔越来越小时，上述和式的极限值即为变力 $F=f(x)$ 所做的功 $W$。
+
+在上面列举的例子中，来源不同的几个问题都可以用类似的方法讨论。还可以举出更多的例子，所涉及的问题归结为如下形式的和数的极限
+\[
+\sum_{j=1}^n f(\xi_j) \Delta x_j.
+\]
+当分割无限加细的时候，上述和数的极限值称为函数 $f(x)$ 的积分，记为
+\[
+\int_a^b f(x) \, dx,
+\]
+其中 $a,b$ 表示和数展布的区间，积分号 $\int$（拉长了的 $S$）表示求和求极限的过程，
+而 $f(x)\,dx$ 表示求和各项的形状。
+如果把 $\Delta x_1, \Delta x_2,\dots, \Delta x_n$ 中最大的一个记为
+\[
+\max \Delta x_j,
+\]
+那么我们就可以写
+\[
+\int_a^b f(x) \, dx = \lim_{\max \Delta x_j \to 0} \sum_{j=1}^n f(\xi_j) \Delta x_j.
+\]
+
+早在公元前 3 世纪，古希腊时代的著名学者阿基米德（Archimedes）就已经会计算曲线图形
+\[
+0 \leq x \leq b, \quad 0 \leq y \leq x^2
+\]
+的面积。但他的方法（所谓“穷竭法”）陈述起来并不那么简单清楚，所以在很长的一段时间里没有被人们普遍接受。直到两千年以后，牛顿（Newton）和莱布尼茨（Leibniz）创立了微积分学，特别是把积分的计算与微分联系起来，人们才有了统一地解决多种多样的问题的简单而有效的工具。
+
+\section{切线、速度与变化率}
+
+初等几何课程已经告诉我们如何做圆的切线。但那做法依赖于圆的特殊几何性质，并没有提示做一般曲线的切线的方法。
+\hlgreen{初等几何着眼于具体地研究每一特殊图形的性质，而高}
+\hlgreen{等数学却致力于寻求普遍地解决问题的方法。}
+为此，首先引进坐标把几何问题“代数化”。
+
+考察如下的典型问题。设$y = f(x)$是在$(a,b)$上有定义的函数，它表示$OXY$坐标系中的一段曲线。
+我们希望过曲线$y = f(x) \ (x \in (a,b))$上的一点$P_0(x_0, f(x_0))$，做这曲线的切线（见图~\ref{fig:0_3}）。
+为此，考虑曲线上的另一点$P(x, f(x))$。过这两点可以做一条直线——曲线的割线——$P_0P$，其斜率为：
+
+
+\[
+\frac{f(x) - f(x_0)}{x - x_0}
+\]
+
+
+\begin{figure}[h]
+    \centering
+    % The \graphicspath in config.tex handles the folder location
+    \includegraphics[width=0.6\textwidth]{0_3.jpg}
+    \caption{作曲线的割线}
+    \label{fig:0_3}
+\end{figure}
+
+
+当点$P$沿着曲线变动时，割线$P_0P$的方位也随着变动；当$P$无限接近于$P_0$时，割线$P_0P$的极限位置就应该是曲线过$P_0$点的切线。在以后的课程中，我们将看到，对于相当普遍的函数（包括我们在中学学过的所有的初等函数），当$P$趋于$P_0$时，割线$P_0P$确实有一个极限位置。这就是说，可以做曲线过$P_0$点的切线，其斜率为：
+
+
+\[
+f'(x_0) = \lim_{x \to x_0} \frac{f(x) - f(x_0)}{x - x_0}
+\]
+
+我们把差商$\frac{f(x) - f(x_0)}{x - x_0}$的极限$f'(x_0)$称为导数或微商。
+
+
+我们再来看一个属于运动学的问题。设物体沿$OX$轴运动，其位置$x$是时间$t$的函数
+
+\[
+x = f(t)
+\]
+
+如果运动比较均匀，那么我们可以用平均速度反映其快慢。在$[t_1, t_2]$这一段时间里的平均速度定义为：
+
+
+\[
+v_{[t_1, t_2]} = \frac{f(t_2) - f(t_1)}{t_2 - t_1}
+\]
+
+如果物体的运动很不均匀，那么平均速度就不能很好地反映物体运动的状况，
+必须代之以在每一时刻$t_0$的瞬时速度$v(t_0)$。为了计算瞬时速度，
+我们取越来越短的时间间隔$[t_0, t]$，以平均速度$\bar{v}_{[t_0, t]}$作为瞬时速度$v(t_0)$的近似值。
+让$t$趋于$t_0$，平均速度$\bar{v}_{[t_0, t]}$的极限即为物体在时刻$t_0$的瞬时速度：
+
+
+\[
+v(t_0) = \lim_{t \to t_0} \frac{f(t) - f(t_0)}{t - t_0} = f'(t_0)
+\]
+
+与切线问题一样，我们又遇到了差商$\frac{f(t) - f(t_0)}{t - t_0}$的极限——导数（或微商）$f'(t_0)$。
+
+
+
+速度问题只是更一般的变化率问题的一个例子。假设有一个随时间变化的量$x = f(t)$。我们把差商：
+
+
+\[
+\frac{f(t_2) - f(t_1)}{t_2 - t_1}
+\]
+称为这个量从时刻$t_1$到时刻$t_2$的平均变化率。
+当量$x = f(t)$变化比较均匀时，平均变化率反映了它变化的快慢。
+如果量$x = f(t)$的变化很不均匀，就需要用瞬时变化率来描述这个量的各个不同时刻的变化状况。
+取接近时刻$t_0$的一小段时间，考察这段时间内的平均变化率。当$t$趋于$t_0$时平均变化率的极限就是量$x = f(t)$在时刻$t_0$的瞬时变化率：
+
+
+\[
+f'(t_0) = \lim_{t \to t_0} \frac{f(t) - f(t_0)}{t - t_0}
+\]
+
+
+\textbf{例1} 
+设从时刻0到时刻$t$通过导线截面的电量是$q = f(t)$。电量的平均变化率就是平均电流强度：
+
+
+\[
+\bar{I}_{[t_1, t_2]} = \frac{f(t_2) - f(t_1)}{t_2 - t_1}
+\]
+而电量的瞬时变化率则表示在时刻$t_0$的瞬时电流强度：
+
+
+\[
+I(t_0) = f'(t_0) = \lim_{t \to t_0} \frac{f(t) - f(t_0)}{t - t_0}
+\]
+
+
+\textbf{例2} 
+设容器内有某种放射性元素，其质量$m$随着时间$t$而变化：$m = f(t)$。因为放射性元素衰变的时候质量不断减少，所以质量的平均变化率总是负数：
+
+
+\[
+\frac{f(t_2) - f(t_1)}{t_2 - t_1} < 0
+\]
+平均变化率的绝对值被称为平均衰变速度。质量的瞬时变化率也是负数：
+
+
+\[
+f'(t_0) = \lim_{t \to t_0} \frac{f(t) - f(t_0)}{t - t_0} < 0
+\]
+瞬时变化率的绝对值被称为瞬时衰变速度。
+
+
+
+上面考察的几个问题，涉及几何学、力学、电学和物质放射性，而在这些问题中都出现了差商的极限
+————导数。
+
+
+\[
+f'(x_0) = \lim_{x \to x_0} \frac{f(x) - f(x_0)}{x - x_0}
+\]
+
+由此看来，对这样的极限进行研究很有必要。关于导数的计算，已经发展了一套行之有效的方法——微分法。
+这将是我们进一步学习的重要内容。
+
+\ifx\allfiles\undefined% 若没定义主文件
+\end{document}% 就打印这个结尾
+\fi
