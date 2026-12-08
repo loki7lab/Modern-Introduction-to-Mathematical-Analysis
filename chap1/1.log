@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2025.11.4)  26 SEP 2026 14:57
+This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2025.11.4)  7 DEC 2026 17:42
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -716,8 +716,7 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 28
 Package: chngcntr 2018/04/09 v1.1a change counter resetting
 Package chngcntr Info: \counterwithout already defined.
 (chngcntr)             Quitting chngcntr on input line 21.
-)))
-No file 1.aux.
+))) (./1.aux)
 \openout1 = `1.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 5.
@@ -797,6 +796,7 @@ LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
 (Font)                  OT1/cmss/bx/n --> TU/lmss/b/n on input line 5.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
 (Font)                  OT1/cmtt/m/n --> TU/CourierNew(0)/b/n on input line 5.
+
 *geometry* driver: auto-detecting
 *geometry* detected driver: xetex
 *geometry* verbose mode - [ preamble ] result:
@@ -867,11 +867,10 @@ Package microtype Info: Character `textquotedblright ' is missing
 (microtype)             in font `TU/TimesNewRoman(0)/m/n/12'.
 (microtype)             Ignoring protrusion settings for this character.
 Package hyperref Info: Link coloring OFF on input line 5.
+(./1.out) (./1.out)
 \@outlinefile=\write3
 \openout3 = `1.out'.
 
-
-Package hyperref Warning: Rerun to get /PageLabels entry.
 
 第一章
 Package microtype Info: Character `textendash ' is missing
@@ -1045,14 +1044,14 @@ File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman (
 [4]
 
 [5]
-Underfull \hbox (badness 10000) in paragraph at lines 292--296
+Underfull \hbox (badness 10000) in paragraph at lines 294--298
 
  []
 
 
 
 [6]
-Underfull \hbox (badness 10000) in paragraph at lines 314--317
+Underfull \hbox (badness 10000) in paragraph at lines 316--319
 
  []
 
@@ -1119,27 +1118,17 @@ Package microtype Info: Character `textquotedblright ' is missing
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2022/08/05>
  ***********
-
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
-
-Package rerunfilecheck Warning: File `1.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
-
-Package rerunfilecheck Info: Checksums for `1.out':
-(rerunfilecheck)             Before: <no file>
-(rerunfilecheck)             After:  22DB2911DFE3476C1BB96F305C038F1A;641.
+Package rerunfilecheck Info: File `1.out' has not changed.
+(rerunfilecheck)             Checksum: 22DB2911DFE3476C1BB96F305C038F1A;641.
  )
-(\end occurred when \ifx on line 1227 was incomplete) 
+(\end occurred when \ifx on line 1229 was incomplete) 
 Here is how much of TeX's memory you used:
- 21845 strings out of 473832
- 462730 string characters out of 5729481
- 899970 words of memory out of 5000000
- 44533 multiletter control sequences out of 15000+600000
+ 21855 strings out of 473832
+ 462815 string characters out of 5729481
+ 900033 words of memory out of 5000000
+ 44537 multiletter control sequences out of 15000+600000
  567908 words of font info for 121 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 93i,13n,114p,1354b,517s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 93i,13n,114p,1354b,482s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
 Output written on 1.pdf (23 pages).
